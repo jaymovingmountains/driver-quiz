@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDC Delivery Standards Quiz — Driver Hypercare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', Arial, sans-serif;
+      background-color: #f7f2ea;
+      color: #333333;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #fd473b 0%, #fc9334 100%);
+      padding: 28px 24px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(253,71,59,0.25);
+    }
+    header .logo-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    header .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    header h1 {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    header p.subtitle {
+      color: rgba(255,255,255,0.88);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+
+    /* ── Progress Bar ── */
+    .progress-wrap {
+      background: #e8e6dc;
+      padding: 14px 24px 0;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .progress-bar-bg {
+      background: #d0cec4;
+      border-radius: 8px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fd473b, #fc9334);
+      border-radius: 8px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    /* ── Main Layout ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* ── Section Header ── */
+    .section-label {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fd473b;
+      margin: 32px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #fd473b22;
+    }
+
+    /* ── Question Card ── */
+    .question-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-left: 5px solid #e8e6dc;
+      transition: border-color 0.3s;
+    }
+    .question-card.correct  { border-left-color: #28a745; }
+    .question-card.wrong    { border-left-color: #dc3545; }
+
+    .question-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fc9334;
+      margin-bottom: 8px;
+    }
+    .question-text {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      color: #222;
+    }
+
+    /* ── Options ── */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f7f2ea;
+      border: 2px solid #e8e6dc;
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .option-label:hover { border-color: #fc9334; background: #fff8f0; }
+
+    .option-label input[type="radio"] { display: none; }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e8e6dc;
+      color: #555;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Selected state */
+    .option-label.selected {
+      border-color: #fc9334;
+      background: #fff8f0;
+    }
+    .option-label.selected .option-letter {
+      background: linear-gradient(135deg, #fd473b, #fc9334);
+      color: #fff;
+    }
+
+    /* After submit */
+    .option-label.correct-answer {
+      border-color: #28a745;
+      background: #f0fff4;
+    }
+    .option-label.correct-answer .option-letter {
+      background: #28a745;
+      color: #fff;
+    }
+    .option-label.wrong-answer {
+      border-color: #dc3545;
+      background: #fff5f5;
+    }
+    .option-label.wrong-answer .option-letter {
+      background: #dc3545;
+      color: #fff;
+    }
+    .option-label.disabled { cursor: default; pointer-events: none; }
+
+    /* ── Feedback ── */
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .feedback.correct {
+      display: block;
+      background: #d4edda;
+      color: #155724;
+      border-left: 4px solid #28a745;
+    }
+    .feedback.wrong {
+      display: block;
+      background: #f8d7da;
+      color: #721c24;
+      border-left: 4px solid #dc3545;
+    }
+    .feedback strong { font-weight: 700; }
+
+    /* ── Submit Button ── */
+    .submit-wrap {
+      text-align: center;
+      margin-top: 36px;
+    }
+    #submit-btn {
+      background: linear-gradient(135deg, #fd473b 0%, #fc9334 100%);
+      color: #fff;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 52px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(253,71,59,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.5px;
+    }
+    #submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(253,71,59,0.4); }
+    #submit-btn:active { transform: translateY(0); }
+    #submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ── Results Panel ── */
+    #results-panel {
+      display: none;
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin-top: 40px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fd473b, #fc9334);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(253,71,59,0.35);
+    }
+    .score-circle .score-num {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .score-circle .score-denom {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.82);
+      font-weight: 600;
+    }
+    #results-panel h2 {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    #results-panel p.result-msg {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 24px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .result-stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .stat-box {
+      background: #f7f2ea;
+      border-radius: 12px;
+      padding: 14px 24px;
+      min-width: 110px;
+    }
+    .stat-box .stat-val {
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .stat-box.green .stat-val { color: #28a745; }
+    .stat-box.red .stat-val   { color: #dc3545; }
+    .stat-box .stat-lbl { font-size: 0.78rem; color: #888; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+
+    #retry-btn {
+      background: #fff;
+      color: #fd473b;
+      font-family: 'Poppins', Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 2px solid #fd473b;
+      border-radius: 50px;
+      padding: 12px 36px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    #retry-btn:hover { background: #fd473b; color: #fff; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+
+    @media (max-width: 500px) {
+      .question-card { padding: 18px 16px; }
+      header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">📦</div>
+    <h1>IDC Delivery Standards Quiz</h1>
+  </div>
+  <p class="subtitle">Intelcom &amp; Dragonfly — Driver Knowledge Assessment</p>
+  <div class="badge">Hypercare Program</div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span id="progress-text">Question 0 of 12</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Section 1 -->
+  <div class="section-label">Section 1 — Delivery Photos &amp; Proof of Delivery</div>
+
+  <div class="question-card" id="q1">
+    <div class="question-number">Question 1 of 12</div>
+    <div class="question-text">When completing a delivery without a signature, what photos are required to complete the delivery?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q1" value="A"/><span class="option-letter">A</span>A photo of the customer and a photo of the package.</label>
+      <label class="option-label"><input type="radio" name="q1" value="B"/><span class="option-letter">B</span>A photo of the civic address and a photo of the package at the secure location.</label>
+      <label class="option-label"><input type="radio" name="q1" value="C"/><span class="option-letter">C</span>A photo of the package and a photo of the street sign.</label>
+      <label class="option-label"><input type="radio" name="q1" value="D"/><span class="option-letter">D</span>Only one photo of the package at the door is required.</label>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <div class="question-card" id="q2">
+    <div class="question-number">Question 2 of 12</div>
+    <div class="question-text">Under what circumstances are you allowed to take a picture of the customer?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q2" value="A"/><span class="option-letter">A</span>Only when they ask you to.</label>
+      <label class="option-label"><input type="radio" name="q2" value="B"/><span class="option-letter">B</span>When they refuse to sign for a package.</label>
+      <label class="option-label"><input type="radio" name="q2" value="C"/><span class="option-letter">C</span>Under no circumstances should a picture of the customer be taken.</label>
+      <label class="option-label"><input type="radio" name="q2" value="D"/><span class="option-letter">D</span>When delivering to a commercial address.</label>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section-label">Section 2 — Residential &amp; Apartment Deliveries</div>
+
+  <div class="question-card" id="q3">
+    <div class="question-number">Question 3 of 12</div>
+    <div class="question-text">When safe dropping a package at a residential single dwelling or townhouse, what is a crucial requirement for package placement?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q3" value="A"/><span class="option-letter">A</span>It must be placed directly in front of the door.</label>
+      <label class="option-label"><input type="radio" name="q3" value="B"/><span class="option-letter">B</span>It must not be visible from the street.</label>
+      <label class="option-label"><input type="radio" name="q3" value="C"/><span class="option-letter">C</span>It must be placed in the mailbox.</label>
+      <label class="option-label"><input type="radio" name="q3" value="D"/><span class="option-letter">D</span>It must be handed to a neighbor if the customer is not home.</label>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <div class="question-card" id="q4">
+    <div class="question-number">Question 4 of 12</div>
+    <div class="question-text">When delivering to an apartment building or condo, where are you permitted to safe drop a package if the customer is not home?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q4" value="A"/><span class="option-letter">A</span>In the lobby or mailroom.</label>
+      <label class="option-label"><input type="radio" name="q4" value="B"/><span class="option-letter">B</span>With the superintendent or concierge.</label>
+      <label class="option-label"><input type="radio" name="q4" value="C"/><span class="option-letter">C</span>At the customer's door, but only if it is above the 1st floor.</label>
+      <label class="option-label"><input type="radio" name="q4" value="D"/><span class="option-letter">D</span>Anywhere inside the building entrance.</label>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <div class="question-card" id="q5">
+    <div class="question-number">Question 5 of 12</div>
+    <div class="question-text">What is strictly forbidden when delivering to apartment buildings?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q5" value="A"/><span class="option-letter">A</span>Ringing the buzzer.</label>
+      <label class="option-label"><input type="radio" name="q5" value="B"/><span class="option-letter">B</span>Leaving packages in mailrooms, lobbies, mailboxes, or anywhere with easy access.</label>
+      <label class="option-label"><input type="radio" name="q5" value="C"/><span class="option-letter">C</span>Delivering to the customer's door on the 3rd floor.</label>
+      <label class="option-label"><input type="radio" name="q5" value="D"/><span class="option-letter">D</span>Taking a picture of the building entrance.</label>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section-label">Section 3 — Commercial &amp; Signature Required Deliveries</div>
+
+  <div class="question-card" id="q6">
+    <div class="question-number">Question 6 of 12</div>
+    <div class="question-text">What are the standard hours of operation for deliveries?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q6" value="A"/><span class="option-letter">A</span>9 am to 5 pm</label>
+      <label class="option-label"><input type="radio" name="q6" value="B"/><span class="option-letter">B</span>8 am to 10 pm</label>
+      <label class="option-label"><input type="radio" name="q6" value="C"/><span class="option-letter">C</span>7 am to 9 pm</label>
+      <label class="option-label"><input type="radio" name="q6" value="D"/><span class="option-letter">D</span>24 hours a day</label>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <div class="question-card" id="q7">
+    <div class="question-number">Question 7 of 12</div>
+    <div class="question-text">When delivering to a commercial office or store, where must the package be delivered?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q7" value="A"/><span class="option-letter">A</span>Left outside the front door.</label>
+      <label class="option-label"><input type="radio" name="q7" value="B"/><span class="option-letter">B</span>Left outside the back door.</label>
+      <label class="option-label"><input type="radio" name="q7" value="C"/><span class="option-letter">C</span>Safely dropped if no one is at the reception.</label>
+      <label class="option-label"><input type="radio" name="q7" value="D"/><span class="option-letter">D</span>At the front desk or dock reception.</label>
+    </div>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <div class="question-card" id="q8">
+    <div class="question-number">Question 8 of 12</div>
+    <div class="question-text">If you arrive at a commercial location between 12:00 PM and 1:00 PM (lunch hours) and the reception is closed, what should you do?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q8" value="A"/><span class="option-letter">A</span>Safe drop the package outside the door.</label>
+      <label class="option-label"><input type="radio" name="q8" value="B"/><span class="option-letter">B</span>Mark it as delivered and leave it with a neighboring business.</label>
+      <label class="option-label"><input type="radio" name="q8" value="C"/><span class="option-letter">C</span>Re-attempt delivery outside of lunch hours but before the customer delivery cut-off.</label>
+      <label class="option-label"><input type="radio" name="q8" value="D"/><span class="option-letter">D</span>Return the package immediately to the station.</label>
+    </div>
+    <div class="feedback" id="fb8"></div>
+  </div>
+
+  <div class="question-card" id="q9">
+    <div class="question-number">Question 9 of 12</div>
+    <div class="question-text">For packages requiring a signature (identified with INTELCMSS), what must you do if the customer is not home?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q9" value="A"/><span class="option-letter">A</span>Sign on behalf of the customer and leave the package.</label>
+      <label class="option-label"><input type="radio" name="q9" value="B"/><span class="option-letter">B</span>Safe drop the package in a hidden location.</label>
+      <label class="option-label"><input type="radio" name="q9" value="C"/><span class="option-letter">C</span>Mark as First Attempt delivery, fill out a Door Knocker, affix it to the door, and take a picture of the notice and civic address.</label>
+      <label class="option-label"><input type="radio" name="q9" value="D"/><span class="option-letter">D</span>Ask a neighbor to sign for it.</label>
+    </div>
+    <div class="feedback" id="fb9"></div>
+  </div>
+
+  <div class="question-card" id="q10">
+    <div class="question-number">Question 10 of 12</div>
+    <div class="question-text">Can a driver ever sign for a package on behalf of a customer?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q10" value="A"/><span class="option-letter">A</span>Yes, if the customer asks them to over the phone.</label>
+      <label class="option-label"><input type="radio" name="q10" value="B"/><span class="option-letter">B</span>Yes, if it's raining and the package might get wet.</label>
+      <label class="option-label"><input type="radio" name="q10" value="C"/><span class="option-letter">C</span>No, under no circumstance should a driver sign instead of the customer.</label>
+      <label class="option-label"><input type="radio" name="q10" value="D"/><span class="option-letter">D</span>Yes, if the delivery is running late.</label>
+    </div>
+    <div class="feedback" id="fb10"></div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section-label">Section 4 — Handed to Customer &amp; Best Practices</div>
+
+  <div class="question-card" id="q11">
+    <div class="question-number">Question 11 of 12</div>
+    <div class="question-text">If a package is handed directly to the customer, what additional information must the driver input into the Driver Application?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q11" value="A"/><span class="option-letter">A</span>The customer's phone number.</label>
+      <label class="option-label"><input type="radio" name="q11" value="B"/><span class="option-letter">B</span>The first and last name of the customer to whom the package was handed.</label>
+      <label class="option-label"><input type="radio" name="q11" value="C"/><span class="option-letter">C</span>The time of delivery.</label>
+      <label class="option-label"><input type="radio" name="q11" value="D"/><span class="option-letter">D</span>The customer's signature, even if not required.</label>
+    </div>
+    <div class="feedback" id="fb11"></div>
+  </div>
+
+  <div class="question-card" id="q12">
+    <div class="question-number">Question 12 of 12</div>
+    <div class="question-text">What should a driver do if they cannot access an apartment building to make a delivery?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q12" value="A"/><span class="option-letter">A</span>Leave the package outside the main building door.</label>
+      <label class="option-label"><input type="radio" name="q12" value="B"/><span class="option-letter">B</span>Throw the package over the fence.</label>
+      <label class="option-label"><input type="radio" name="q12" value="C"/><span class="option-letter">C</span>Use a Door Knocker, mark as First Delivery Attempt, and take a picture of the door knocker and civic number.</label>
+      <label class="option-label"><input type="radio" name="q12" value="D"/><span class="option-letter">D</span>Give the package to a resident passing by.</label>
+    </div>
+    <div class="feedback" id="fb12"></div>
+  </div>
+
+  <div class="submit-wrap">
+    <button id="submit-btn">Submit Quiz</button>
+  </div>
+
+  <!-- Results Panel -->
+  <div id="results-panel">
+    <div class="score-circle">
+      <span class="score-num" id="score-num">0</span>
+      <span class="score-denom">out of 12</span>
+    </div>
+    <h2 id="result-title"></h2>
+    <p class="result-msg" id="result-msg"></p>
+    <div class="result-stats">
+      <div class="stat-box green">
+        <div class="stat-val" id="stat-correct">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box red">
+        <div class="stat-val" id="stat-wrong">0</div>
+        <div class="stat-lbl">Incorrect</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-pct" style="color:#fc9334;">0%</div>
+        <div class="stat-lbl">Score</div>
+      </div>
+    </div>
+    <button id="retry-btn">Retry Quiz</button>
+  </div>
+
+</main>
+
+<footer>IDC Instructions 3.1 — Delivery Standards &nbsp;|&nbsp; Intelcom &amp; Dragonfly &nbsp;|&nbsp; Revision 1 — April 2024</footer>
+
+<script>
+  const ANSWERS = { q1:'B', q2:'C', q3:'B', q4:'C', q5:'B', q6:'B', q7:'D', q8:'C', q9:'C', q10:'C', q11:'B', q12:'C' };
+
+  const FEEDBACK = {
+    q1:  { correct: "Correct! Two photos are always required: one of the civic address and one showing where the package was placed.", wrong: "Incorrect. You must take a photo of the civic address AND a photo of the package at the secure location (Section 6.3)." },
+    q2:  { correct: "Correct! Under absolutely no circumstances should a picture of a customer be taken.", wrong: "Incorrect. You must never photograph a customer under any circumstances (Section 6.3)." },
+    q3:  { correct: "Correct! The package must not be visible from the street — this is a key safe drop requirement.", wrong: "Incorrect. The package must not be visible from the street of a house (Section 6.4.1)." },
+    q4:  { correct: "Correct! Safe drops in apartments are only permitted at the customer's door above the 1st floor.", wrong: "Incorrect. Safe drops are only allowed at the customer's door above the 1st floor — never in lobbies or mailrooms (Section 6.4.2)." },
+    q5:  { correct: "Correct! Lobbies, mailrooms, and mailboxes are strictly off-limits for package drops.", wrong: "Incorrect. Dropping packages in mailrooms, lobbies, mailboxes, or anywhere with easy access is strictly forbidden (Section 6.4.2)." },
+    q6:  { correct: "Correct! Deliveries run from 8 am to 10 pm. No doorbell ringing before 8 am or after 8 pm.", wrong: "Incorrect. Hours of operation are 8 am to 10 pm. Doorbells must not be rung before 8 am or after 8 pm (Section 6.1)." },
+    q7:  { correct: "Correct! All commercial packages must be delivered to the front desk or dock reception.", wrong: "Incorrect. Packages must be delivered to the front desk or dock reception — never left outside (Section 6.5.1)." },
+    q8:  { correct: "Correct! Re-attempt delivery outside of lunch hours (12–1 PM) but before the delivery cut-off.", wrong: "Incorrect. You must re-attempt delivery outside of lunch hours but before the customer delivery cut-off (Section 6.5.1)." },
+    q9:  { correct: "Correct! Mark as First Attempt, fill the Door Knocker, affix it to the door, and photograph both the notice and civic address.", wrong: "Incorrect. You must mark as First Attempt, fill and affix the Door Knocker to the door, and take photos of the notice and civic address (Section 6.5.2)." },
+    q10: { correct: "Correct! A driver must never sign on behalf of a customer under any circumstances.", wrong: "Incorrect. Under no circumstance should a driver sign instead of or on behalf of the customer (Section 6.5.2)." },
+    q11: { correct: "Correct! The first and last name of the recipient must always be entered in the additional comments section.", wrong: "Incorrect. The driver must add the first and last name of the customer in the additional comment section of the Driver Application (Section 6.2)." },
+    q12: { correct: "Correct! Use a Door Knocker, mark as First Delivery Attempt, and photograph the door knocker and civic number.", wrong: "Incorrect. You must use a Door Knocker, mark as First Delivery Attempt, and take a picture of the door knocker and civic number (Section 6.4.2)." }
+  };
+
+  const totalQ = 12;
+  let answered = 0;
+
+  // Track selections & update progress
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const name = this.name;
+      // Clear previous selection styling
+      document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+        r.closest('.option-label').classList.remove('selected');
+      });
+      this.closest('.option-label').classList.add('selected');
+
+      // Count answered questions
+      answered = 0;
+      for (let i = 1; i <= totalQ; i++) {
+        if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+      }
+      updateProgress();
+    });
+  });
+
+  function updateProgress() {
+    document.getElementById('progress-text').textContent = `Question ${answered} of ${totalQ} answered`;
+    const pct = Math.round((answered / totalQ) * 100);
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  document.getElementById('submit-btn').addEventListener('click', function() {
+    let unanswered = [];
+    for (let i = 1; i <= totalQ; i++) {
+      if (!document.querySelector(`input[name="q${i}"]:checked`)) unanswered.push(i);
+    }
+    if (unanswered.length > 0) {
+      alert(`Please answer all questions before submitting.\n\nUnanswered: Question${unanswered.length > 1 ? 's' : ''} ${unanswered.join(', ')}`);
+      return;
+    }
+
+    let correct = 0;
+    for (let i = 1; i <= totalQ; i++) {
+      const qKey = `q${i}`;
+      const selected = document.querySelector(`input[name="${qKey}"]:checked`).value;
+      const card = document.getElementById(qKey);
+      const fb = document.getElementById(`fb${i}`);
+      const allLabels = document.querySelectorAll(`input[name="${qKey}"]`);
+
+      allLabels.forEach(r => {
+        const lbl = r.closest('.option-label');
+        lbl.classList.add('disabled');
+        lbl.classList.remove('selected');
+        if (r.value === ANSWERS[qKey]) lbl.classList.add('correct-answer');
+        if (r.value === selected && selected !== ANSWERS[qKey]) lbl.classList.add('wrong-answer');
+      });
+
+      if (selected === ANSWERS[qKey]) {
+        correct++;
+        card.classList.add('correct');
+        fb.className = 'feedback correct';
+        fb.innerHTML = `<strong>✓ Correct!</strong> ${FEEDBACK[qKey].correct}`;
+      } else {
+        card.classList.add('wrong');
+        fb.className = 'feedback wrong';
+        fb.innerHTML = `<strong>✗ Incorrect.</strong> ${FEEDBACK[qKey].wrong}`;
+      }
+    }
+
+    this.disabled = true;
+
+    // Show results
+    const pct = Math.round((correct / totalQ) * 100);
+    document.getElementById('score-num').textContent = correct;
+    document.getElementById('stat-correct').textContent = correct;
+    document.getElementById('stat-wrong').textContent = totalQ - correct;
+    document.getElementById('stat-pct').textContent = pct + '%';
+
+    let title, msg;
+    if (pct === 100) {
+      title = "Perfect Score! 🎉";
+      msg = "Outstanding — you know the delivery standards inside and out. Keep it up on every route.";
+    } else if (pct >= 75) {
+      title = "Good Effort";
+      msg = "You have a solid understanding of the standards. Review the questions you missed and make sure those habits are locked in on the road.";
+    } else if (pct >= 50) {
+      title = "Needs Improvement";
+      msg = "You're getting there, but there are critical gaps. Please re-read the IDC Instructions 3.1 and retake this quiz before your next shift.";
+    } else {
+      title = "Retraining Required";
+      msg = "Your score indicates significant gaps in delivery standards knowledge. A full review of IDC Instructions 3.1 with your supervisor is required before returning to route.";
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-msg').textContent = msg;
+
+    const panel = document.getElementById('results-panel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('retry-btn').addEventListener('click', function() {
+    location.reload();
+  });
+</script>
+</body>
+</html>
